@@ -5,6 +5,8 @@ int WORD_DELAY = 7 * TIME_UNIT;
 int DOT_DELAY = TIME_UNIT;
 int DASH_DELAY = 3 * TIME_UNIT;
 
+int OUTPUT_PIN = 13;
+
 String morseCodes[] = {
   ".-",     // A
   "-...",   // B
@@ -35,16 +37,16 @@ String morseCodes[] = {
 };
 
 void dot() {
-  digitalWrite(13, HIGH);
+  digitalWrite(OUTPUT_PIN, HIGH);
   delay(DOT_DELAY);
-  digitalWrite(13, LOW);
+  digitalWrite(OUTPUT_PIN, LOW);
   delay(OFF_DELAY);
 }
 
 void dash() {
-  digitalWrite(13, HIGH);
+  digitalWrite(OUTPUT_PIN, HIGH);
   delay(DASH_DELAY);
-  digitalWrite(13, LOW);
+  digitalWrite(OUTPUT_PIN, LOW);
   delay(OFF_DELAY);
 }
 
@@ -79,7 +81,7 @@ void stringToMorse(String message) {
       letterToMorse(character);
     }
 
-    digitalWrite(13, LOW);
+    digitalWrite(OUTPUT_PIN, LOW);
     if (isSpaceNext) {
       delay(WORD_DELAY);
     }
@@ -91,10 +93,13 @@ void stringToMorse(String message) {
 
 void setup() {
   // put your setup code here, to run once:
-  pinMode(13, OUTPUT);
+  pinMode(OUTPUT_PIN, OUTPUT);
 }
 
 void loop() {
   // put your main code here, to run repeatedly:
   stringToMorse("News today");  
+
+  // reset demo
+  // delay(1500);
 }
