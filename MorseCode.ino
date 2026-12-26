@@ -99,7 +99,4 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   stringToMorse("News today");  
-
-  // reset demo
-  // delay(1500);
 }
